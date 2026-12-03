@@ -49,9 +49,9 @@ For interface localization, automatic mode follows the detected VS Code display 
 
 ## Contributions and protected main
 
-Use a separate branch and pull request for repository changes; do not push directly to main. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and its Russian companion. The owner reviews outside contributions through CODEOWNERS. Do not approve or merge another contributor's PR without an explicit instruction from the user.
+Outside contributors use a separate branch and pull request. When acting as the authenticated repository owner on the owner's own changes, do not create a PR unless requested: run CI on a temporary branch via workflow_dispatch, then fast-forward main to the checked commit and remove the temporary branch. Verify the authenticated account and repository ownership first. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and its Russian companion. The owner reviews outside contributions through CODEOWNERS. Do not approve or merge another contributor's PR without an explicit instruction from the user.
 
-The owner has a PR-only review bypass for their own PRs because authors cannot self-approve. The separate history/CI ruleset has no bypass: wait for the GitHub Actions `windows` check, keep the PR current with main, and preserve the force-push/deletion barriers. Do not weaken rules to finish a task. If the CI job name changes, update the required-check configuration deliberately. Details: [docs/CONTRIBUTION-MAINTENANCE.md](docs/CONTRIBUTION-MAINTENANCE.md).
+The owner has an always-on bypass of the review ruleset for their own changes. The separate history/CI ruleset has no bypass: wait for the GitHub Actions `windows` check on the exact commit, keep it current with main, and preserve the force-push/deletion barriers. Do not weaken CI or history rules to finish a task. If the CI job name changes, update the required-check configuration deliberately. Details: [docs/CONTRIBUTION-MAINTENANCE.md](docs/CONTRIBUTION-MAINTENANCE.md).
 
 ## Licensing and releases
 

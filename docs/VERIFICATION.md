@@ -329,3 +329,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/verify-package.ps1
 ```
 
 VM-сценарии требуют разрешённого доступа к alias `vmware-siemens` и активного desktop-сеанса той же учётной записи. Каждый deploy создаёт новый TEMP-каталог, его путь записывается локально в `.scratch/remote-root.txt`. Не заменяйте `project.txt` ссылкой на рабочий проект.
+
+## Owner workflow — 2026-12-03
+
+API confirmed owner identity Svyatogor3757 and review bypass pull_request. Changed owner review bypass to always at the owner's request; history/CI rules remain unchanged. Owner changes use workflow_dispatch on a temporary branch and fast-forward main after windows succeeds on the exact commit. External PR review remains required.
