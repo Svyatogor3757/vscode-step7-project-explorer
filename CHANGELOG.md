@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Documented using the Siemens SCL fork alongside the project explorer, with language-mode selection and compatibility requirements.
+
 - Added English/Russian contribution guides, README links, CODEOWNERS and a pull-request template. Repository changes use PRs with owner review and CI; the owner can merge their own PR after CI without needing a second account.
 
 ## 0.1.5 – 2026-11-25

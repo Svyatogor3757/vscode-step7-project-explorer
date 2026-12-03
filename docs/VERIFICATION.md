@@ -304,6 +304,13 @@ README и CHANGELOG теперь английские по умолчанию с
 
 `npm run package` собрал VSIX; `tools/verify-package.ps1` распаковал его в отдельный scratch-каталог и запустил **включённые в пакет** CLI и backend. Проверка `packaged_cli_offline_export` прошла: 2 программы, 112 объектов, все в состоянии unchanged; созданы AGENTS.md, launcher и манифест. Проверены x86 backend, обязательные файлы, лицензия и отсутствие примеров, тестов, исходников, debug.log, sourcemaps и libnodave в пакете. Расширение не устанавливалось в пользовательский профиль автоматически.
 
+## Совместимость с vscode-scl — 2026-12-03
+
+- Проверен исходный код: `.scl` представлен языком `step7-scl`, обычные файлы открываются без принудительной смены языка, read-only документы используют схему `step7-readonly`.
+- В соседнем vscode-scl расширены activationEvents, selector подсветки и регистрация сниппетов для `step7-scl`. Встроенная грамматика Step7ProjectExplorer сохранена; выбор грамматики управляется режимом языка VS Code.
+- `node --test test/compatibility.cjs` в vscode-scl: 2/2 passed — `both language modes activate the extension and offer SCL snippets`, `block pairs work for both SCL languages and read-only views`. Локальный VSIX собран: `Releases/vscode-scl-0.2.2.vsix` (11 файлов); тесты и Releases в пакет не включены. По прямому запросу пользователя тег v0.2.2 форка обновляется на коммит с исправлением совместимости; сборка публикуется в GitHub Releases.
+- Проверка провайдера через Node с подставленным VS Code API не заменяет проверку в Extension Host. Совместный запуск VS Code, компиляция STEP 7 и импорт на оборудовании в этой проверке не выполнялись.
+
 ## Воспроизведение
 
 ```powershell

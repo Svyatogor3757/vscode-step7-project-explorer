@@ -13,6 +13,8 @@ Step7ProjectExplorer is a **VS Code extension for editing STEP 7 Classic project
 
 The extension creates an **editable view of the original project** – a directory of UTF-8 files for ordinary editing tools. Changes are checked on a temporary copy and written to the original through a separate Apply Changes command.
 
+For SCL editing, use it alongside [Siemens SCL (our vscode-scl fork)](https://github.com/Svyatogor3757/vscode-scl): it adds SCL snippets and highlights matching block keywords. Install the fork's [v0.2.2 release](https://github.com/Svyatogor3757/vscode-scl/releases/tag/v0.2.2), which supports both language modes. Both extensions recognize `.scl` files: select **STEP 7 SCL** or **Siemens SCL** from the editor's language selector. To always use the fork's syntax highlighting, set `"files.associations": { "*.scl": "siemensscl" }` in workspace settings. Project checks and Apply Changes remain available in either mode.
+
 These files also let **AI agents study, review, create and refine code**. Give Codex a file path; changes are checked through the CLI following the instructions in AGENTS.md.
 
 Supports **Sources, Symbols and Blocks** for **STEP 7 V5.5 SP3 / S7-300 on Windows**, including **VS Code Remote SSH**. Some objects are read-only. Hardware, networks, connections and PLC downloads remain in Siemens' standard applications.
